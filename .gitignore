@@ -1,0 +1,4 @@
+# Compilación local
+*.class
+/Entrega_2M/bin/
+/build/

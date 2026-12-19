@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Entrega2- · Simulador de aplicaciones</title>
+  <link rel="icon" href="portada.svg">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="logo"><b>&lt;/&gt;</b> Entrega2-</div><a id="volver" href="https://github.com/JorgePallolTrigueros/Entrega2-">← GitHub</a></header>
+  <main>
+    <h1>Simulador de aplicaciones</h1>
+    <p>Prueba el cálculo del ejercicio de Java. Cambia la complejidad y el número de pruebas para ver su efecto en la puntuación.</p>
+    <div class="cuadros">
+      <form id="simulador">
+        <div class="fila"><h2>Tipo de aplicación</h2><button type="button" id="ejemplo">↺ Restaurar</button></div>
+        <div class="tipos" role="group" aria-label="Tipo de aplicación">
+          <button type="button" data-tipo="movil" aria-pressed="true">Móvil</button>
+          <button type="button" data-tipo="web" aria-pressed="false">Web</button>
+          <button type="button" data-tipo="iot" aria-pressed="false">IoT</button>
+        </div>
+        <fieldset class="rejilla">
+          <legend>Datos del proyecto</legend>
+          <label>Lenguaje<input id="lenguaje" maxlength="60" required></label>
+          <label>Líneas de código<input type="number" id="lineas" min="0" max="2147483647" required></label>
+          <label>Complejidad<input type="number" id="complejidad" min="0" step="any" required></label>
+          <label>Casos de prueba<input type="number" id="pruebas" min="0" max="2147483647" required></label>
+          <label class="check ancho"><input id="base" type="checkbox">Utiliza base de datos</label>
+        </fieldset>
+        <fieldset class="rejilla" data-campos="movil">
+          <legend>Aplicación móvil</legend>
+          <label class="ancho">Permisos separados por comas<input id="permisos" maxlength="1200"></label>
+          <label class="check ancho"><input id="nativa" type="checkbox">Tecnología nativa</label>
+        </fieldset>
+        <fieldset class="rejilla" data-campos="web" hidden disabled>
+          <legend>Aplicación web</legend>
+          <label>Frontend<input id="frontend" maxlength="80"></label><label>Backend<input id="backend" maxlength="80"></label>
+        </fieldset>
+        <fieldset class="rejilla" data-campos="iot" hidden disabled>
+          <legend>Dispositivo IoT</legend>
+          <label class="check"><input id="interfaz" type="checkbox">Interfaz gráfica</label>
+          <label class="check"><input id="wifi" type="checkbox">Wi-Fi</label>
+          <label class="ancho">Protocolo del ejercicio<select id="protocolo"><option>HTML</option><option>AMOP</option><option>MQTT</option><option>ETC</option><option>ASP</option><option>PHP</option></select></label>
+        </fieldset>
+      </form>
+      <aside aria-labelledby="titPuntos">
+        <h2 id="titPuntos">Puntuación del ejercicio</h2>
+        <div class="medidor">
+          <svg viewBox="0 0 210 210" fill="none" stroke="#394a49" stroke-width="12" aria-hidden="true">
+            <circle cx="105" cy="105" r="95"/>
+            <circle id="anillo" cx="105" cy="105" r="95" pathLength="100" stroke-dasharray="0 100"/>
+            <circle cx="105" cy="105" r="78" stroke-width="4" stroke-dasharray="1 9"/>
+          </svg>
+          <div class="lectura" role="status"><strong id="puntos">—</strong><small>de 100</small></div>
+        </div>
+        <p id="criterio"></p>
+        <dl id="resumen"></dl>
+      </aside>
+    </div>
+    <details><summary>¿Cómo se calcula?</summary>
+      <p>Una complejidad de hasta 10 da 100 puntos. Si supera 10 y llega hasta 20, da 90. Si supera 20 y llega hasta 50, da 70. Por encima de 50, da 50 puntos.</p>
+      <p>A partir de 50 de complejidad se descuentan 20 puntos cuando hay 3000 pruebas o menos. Los demás campos describen la aplicación. Esta escala pertenece al ejercicio y no mide la seguridad de un programa.</p>
+    </details>
+    <noscript>Activa JavaScript para probar los ejemplos.</noscript>
+  </main>
+  <footer><span>Entrega2- · Jorge Pallol Trigueros</span><span>Java · Herencia y polimorfismo</span></footer>
+</body>
+</html>
