@@ -1,7 +1,5 @@
 package clases;
 
 public enum EProtocols {
-	
-		HTML, AMOP, MQTT, ETC, ASP, PHP ;
-
+    HTML, AMOP, MQTT, ETC, ASP, PHP
 }

@@ -1,133 +1,103 @@
 package clases;
 
-public abstract class AppSoftware{
+import java.io.PrintStream;
 
-		private String LenguajeProgramacion;
-		private boolean Basededatos;
-		private double Complejidad;
-		private int LineasCodigo;
-		private int CasosTest;
-		private String haybasededatos;
+public abstract class AppSoftware {
+    private String lenguajeProgramacion;
+    private boolean baseDeDatos;
+    private double complejidad;
+    private int lineasCodigo;
+    private int casosTest;
 
-		
-		public AppSoftware(String lenguajeProgramacion, boolean basededatos, double complejidad, int lineasCodigo,
-				int casosTest) {
-			super();
-			LenguajeProgramacion = lenguajeProgramacion;
-			Basededatos = basededatos;
-			Complejidad = complejidad;
-			LineasCodigo = lineasCodigo;
-			CasosTest = casosTest;
-		}
-		
-		public AppSoftware() {}
+    protected AppSoftware() {}
 
-		public String getLenguajeProgramacion() {
-			return LenguajeProgramacion;
-		}
+    protected AppSoftware(String lenguajeProgramacion, boolean baseDeDatos, double complejidad,
+                          int lineasCodigo, int casosTest) {
+        setLenguajeProgramacion(lenguajeProgramacion);
+        setBaseDeDatos(baseDeDatos);
+        setComplejidad(complejidad);
+        setLineasCodigo(lineasCodigo);
+        setCasosTest(casosTest);
+    }
 
-		public void setLenguajeProgramacion(String lenguajeProgramacion) {
-			LenguajeProgramacion = lenguajeProgramacion;
-		}
+    public String getLenguajeProgramacion() {
+        return lenguajeProgramacion;
+    }
 
-		public boolean isBasededatos() {
-			return Basededatos;
-		}
+    public void setLenguajeProgramacion(String lenguajeProgramacion) {
+        this.lenguajeProgramacion = lenguajeProgramacion;
+    }
 
-		public void setBasededatos(boolean basededatos) {
-			Basededatos = basededatos;
-		}
+    public boolean isBaseDeDatos() {
+        return baseDeDatos;
+    }
 
-		public double getComplejidad() {
-			return Complejidad;
-		}
+    public void setBaseDeDatos(boolean baseDeDatos) {
+        this.baseDeDatos = baseDeDatos;
+    }
 
-		public void setComplejidad(double complejidad) {
-			Complejidad = complejidad;
-		}
+    public double getComplejidad() {
+        return complejidad;
+    }
 
-		public int getLineasCodigo() {
-			return LineasCodigo;
-		}
+    public void setComplejidad(double complejidad) {
+        validarComplejidad(complejidad);
+        this.complejidad = complejidad;
+    }
 
-		public void setLineasCodigo(int lineasCodigo) {
-			LineasCodigo = lineasCodigo;
-		}
+    private static void validarComplejidad(double valor) {
+        if (!Double.isFinite(valor) || valor < 0) {
+            throw new IllegalArgumentException("La complejidad debe ser finita y no negativa.");
+        }
+    }
 
-		public int getCasosTest() {
-			return CasosTest;
-		}
+    public int getLineasCodigo() {
+        return lineasCodigo;
+    }
 
-		public void setCasosTest(int casosTest) {
-			CasosTest = casosTest;
-		}
+    public void setLineasCodigo(int lineasCodigo) {
+        if (lineasCodigo < 0) throw new IllegalArgumentException("Las líneas no pueden ser negativas.");
+        this.lineasCodigo = lineasCodigo;
+    }
 
-		
-		
-		
-		
-		public String getHaybasededatos() {
-			return haybasededatos;
-		}
+    public int getCasosTest() {
+        return casosTest;
+    }
 
-		public void setHaybasededatos(String haybasededatos) {
-			this.haybasededatos = haybasededatos;
-		}
+    public void setCasosTest(int casosTest) {
+        if (casosTest < 0) throw new IllegalArgumentException("Las pruebas no pueden ser negativas.");
+        this.casosTest = casosTest;
+    }
 
-		
-		
-		
-		public abstract float imprimirStack();
-		
-		
-		/* Metodo para volver */
-		public double calcularCalidad(double Complejidad) {
-			
-			double valoracion =100.00;
-					if (Complejidad >= 11 && Complejidad <= 20) {
-							valoracion=valoracion-10;			
-					}
-					else if (Complejidad >= 21 && Complejidad <= 50) {
-						valoracion=valoracion-30;			
-					}
-					else if (Complejidad >=50) {
-						valoracion=valoracion-50;			
-					}
-					else if (Complejidad >=50 && CasosTest <= 3000) {
-						valoracion=valoracion-20;			
-					}
-					
-					return valoracion;
-		}
-		
-		
-		
-		
-		public boolean haybasededatos(boolean Basededatos) {
-			
-			
-					if (Basededatos=true) {
-						System.out.println("Hay Base de datos");
-						this.haybasededatos = "Hay Base de datos";			
-					}
-					else {
-						System.out.println("No hay Base de datos");
-						this.haybasededatos = "Ho hay Base de datos";										
-					}
-					
-					return Basededatos;
-		}	
+    public int calcularCalidad(double complejidad) {
+        validarComplejidad(complejidad);
+        int puntos = 100;
+        if (complejidad > 50) puntos -= 50;
+        else if (complejidad > 20) puntos -= 30;
+        else if (complejidad > 10) puntos -= 10;
 
-		
-		
-		
-		@Override
-		public String toString() {
-			return "AppSoftware [LenguajeProgramacion=" + LenguajeProgramacion + ", Basededatos=" + Basededatos
-					+ ", Complejidad=" + Complejidad + ", LineasCodigo=" + LineasCodigo + ", CasosTest=" + CasosTest
-					+ "]";
-		}
-		
-		
-		
+        // El ajuste por pruebas se suma al del tramo de complejidad.
+        if (complejidad >= 50 && casosTest <= 3000) puntos -= 20;
+        return puntos;
+    }
+
+    protected static String siNo(boolean valor) {
+        return valor ? "Sí" : "No";
+    }
+
+    protected abstract String caracteristicas();
+
+    public void imprimirStack(PrintStream salida) {
+        salida.println(caracteristicas());
+        salida.println("Lenguaje: " + lenguajeProgramacion);
+        salida.println("Base de datos: " + siNo(baseDeDatos));
+        salida.println("Líneas de código: " + lineasCodigo);
+        salida.println("Complejidad: " + complejidad);
+        salida.println("Casos de prueba: " + casosTest);
+        salida.println("Calidad: " + calcularCalidad(complejidad) + "/100");
+    }
+
+    public void imprimirStack() {
+        imprimirStack(System.out);
+    }
 }

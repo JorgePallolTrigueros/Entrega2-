@@ -1,108 +1,41 @@
 package clases;
 
-import java.util.Arrays;
-
 public class AppMobile extends AppSoftware {
+    private boolean tecnologiaHibrida;
+    private String[] permisos = {};
 
-	private boolean TecnologiaHibrida;
-	private String[] permisos;
-	private String tecnologia;
-	
-	
+    public AppMobile() {}
 
+    public AppMobile(String[] permisos, String lenguajeProgramacion, boolean baseDeDatos,
+                     double complejidad, int lineasCodigo, int casosTest, boolean tecnologiaHibrida) {
+        super(lenguajeProgramacion, baseDeDatos, complejidad, lineasCodigo, casosTest);
+        setPermisos(permisos);
+        this.tecnologiaHibrida = tecnologiaHibrida;
+    }
 
-	public AppMobile(String[] permisos, String lenguajeProgramacion, boolean basededatos, double complejidad, int lineasCodigo,
-			int casosTest, boolean tecnologiaHibrida) {
-		super(lenguajeProgramacion, basededatos, complejidad, lineasCodigo, casosTest);
-		this.permisos = permisos;
-		this.TecnologiaHibrida = tecnologiaHibrida;
-	}
+    public boolean isTecnologiaHibrida() {
+        return tecnologiaHibrida;
+    }
 
-	public AppMobile() {
+    public void setTecnologiaHibrida(boolean tecnologiaHibrida) {
+        this.tecnologiaHibrida = tecnologiaHibrida;
+    }
 
-	}
+    public String getTecnologia() {
+        return tecnologiaHibrida ? "Híbrida" : "Nativa";
+    }
 
+    public String[] getPermisos() {
+        return permisos.clone();
+    }
 
-	
-	
-	
-	
-	public boolean eshibrida (boolean Eleccionhibrida) {
-		
-		if(Eleccionhibrida == true) {
-		System.out.println("HiBRIDA");
-		this.tecnologia = "HIBRIDA";
-		}
-		else {
-		System.out.println("NATIVA");
-		this.tecnologia = "NATIVA";
-		}
-		return Eleccionhibrida;
-	}
-	
-	
-	
-	
+    public void setPermisos(String[] permisos) {
+        this.permisos = permisos.clone();
+    }
 
-	@Override
-	public float imprimirStack() {
-		
-		String str = String.join(",", getPermisos());
-		
-		System.out.println("LA TECNOLOGIA POR LA QUE ME PREGUNTA ES MOBIL Y ES "
-							+ getTecnologia() 
-							+ "Los permisos son "+str +"\n"
-								+ "El lenguaje de programacion es "+getLenguajeProgramacion()+"\n"
-								+ "La complejidad "+calcularCalidad(getComplejidad())+"\n"
-								+ "\n La Base de datos" + getHaybasededatos() + "\n"
-								+ "Has usado "+getCasosTest()+"\n"
-								+ "\n La Base de datos" + getHaybasededatos() + "\n"
-								+ "");
-		return 0;
-	
-		
-
-	}
-
-
-
-
-
-
-
-	public String getTecnologia() {
-		return tecnologia;
-	}
-
-	public void setTecnologia(String tecnologia) {
-		this.tecnologia = tecnologia;
-	}
-
-	@Override
-	public String toString() {
-		return "AppMobile [TecnologiaHibrida=" + TecnologiaHibrida + ", permisos=" + Arrays.toString(permisos) + "]";
-	}
-
-	public boolean isTecnologiaHibrida() {
-		return TecnologiaHibrida;
-	}
-
-	public void setTecnologiaHibrida(boolean tecnologiaHibrida) {
-		TecnologiaHibrida = tecnologiaHibrida;
-	}
-
-	public String[] getPermisos() {
-		return permisos;
-	}
-
-	public void setPermisos(String[] permisos) {
-		this.permisos = permisos;
-	}
-
-
-
-	
-
-	
-	
+    @Override
+    protected String caracteristicas() {
+        String lista = permisos.length == 0 ? "Ninguno" : String.join(", ", permisos);
+        return "Aplicación móvil\nTecnología: " + getTecnologia() + "\nPermisos: " + lista;
+    }
 }
